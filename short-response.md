@@ -12,6 +12,13 @@ The Todo Tracker API is a **RESTful** API. Identify at least **3 specific design
 
 **Your answer here**:
 
+Three different ways in which the Todo Tracker API is RESTFUL:
+
+* Each endpoint describes a resource and not an action. For example, rather than the endpoint being named `/api/listTodos`, it's named `/api/todos` with the HTTP method `GET` describing the action.
+
+* Proper status codes for each method are being used. Instead of the API's **POST** and **DELETE** requests responding with the same `200` status codes as the other HTTP methods, **POST** uses a `201` to represent successful content creation and **DELETE** uses a `204` for no content being sent back to the client. 
+
+* Endpoints indicate a clear hierarchy of resources. In the endpoint `/api/todos/:id`, we see that `todos` is a resource, and can access each individual resource with its `id`.
 ---
 
 ## Question 2 — Separation of Concerns
@@ -19,6 +26,10 @@ The Todo Tracker API is a **RESTful** API. Identify at least **3 specific design
 What problem is caused by mixing data logic and request/response logic in a single file? What does separating them into a model and controller enable? Be specific about what gets harder and what gets easier.
 
 **Your answer here**:
+
+Mixing **data** logic and **request**/**response** logic into a single file results in *unorganized*, difficult to scale code. Each controller call-back function will have logic that handles the requests and responses as well as logic for manipulating our data. Separating these two functionalities into model and controller makes it easier to tell what part of our code does what in an organized way.
+
+ One pitfall to this approach is that we have to write more code as we end up exporting and importing all of our functions. However, this trade off is worth it as our server gets larger, allowing us to keep track of what each part of our code is doing.
 
 ---
 
@@ -28,6 +39,13 @@ Walk through what happens, step by step, when the user clicks a checkbox to togg
 
 **Your answer here**:
 
+1. When a user clicks a checkbox to toggle a todo's `isDone` field, the browser makes a `PATCH` request to the server. 
+
+2. This request is then logged by the `logRoutes()` middleware inside of `index.js` which passes the request onto `todoControllers.updateTodo` controller inside of `app.patch()`. 
+
+3. In the `todoControllers.js` file, `updateTodo()` is invoked and changes the `isDone` property of a todo to either `true` or `false` using the `update()` function inside of `toDoModel.js`. 
+
+4. Once `todoModel.update()` gets invoked, it returns the `updatedTodo` which gets sent back as a **response** to the client with a `200` status code.
 ---
 
 ## Question 4 — Code Sorting
@@ -45,3 +63,13 @@ const createTodo = (req, res) => {
 ```
 
 **Your answer here**:
+1. This line belongs in the **controller** because it's parsing the request body.
+
+2. Line 2 belongs in the **controller** because it's sending out a `400` status code and a response to the client.
+
+3. Line 3 should be in the **model** because it's creating a `newTodo` object that will be stored in our database.
+
+4. Line 4 should be in the **model** because it's pushing the `newTodo` object into the `todos` array.
+
+5. Line 5 will be in the **controller** because it's sending out a `201` status code and a response to the client.
+  
